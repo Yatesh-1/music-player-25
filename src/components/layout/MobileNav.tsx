@@ -19,7 +19,17 @@ export const MobileNav: React.FC<MobileNavProps> = ({ activeRoute, onNavigate })
       route: 'library',
       label: 'Library',
       icon: Library,
-      matchRoutes: ['library', 'songs', 'albums', 'artists', 'genres', 'favourites', 'recent'],
+      matchRoutes: [
+        'library',
+        'songs',
+        'albums',
+        'artists',
+        'album-artists',
+        'genres',
+        'favourites',
+        'recent',
+        'most-played',
+      ],
     },
     { route: 'folders', label: 'Folders', icon: FolderTree, matchRoutes: ['folders'] },
     {
