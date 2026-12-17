@@ -3,4 +3,19 @@ dist/
 playwright-report/
 test-results/
 .env
+.env.*
+!.env.example
 *.local
+
+# Never commit personal music, archives, or local backups
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.aac
+*.ogg
+*.opus
+*.aiff
+*.zip
+*.sqlite
+*.db
