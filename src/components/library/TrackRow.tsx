@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   AlertCircle,
   Check,
   Edit3,
   Heart,
   ListPlus,
+  MoreHorizontal,
   Music,
   Pause,
   Play,
@@ -40,6 +41,7 @@ export const TrackRow: React.FC<TrackRowProps> = ({
 }) => {
   const { getArtworkUrl, toggleFavourite } = useLibrary();
   const { currentTrack, isPlaying, togglePlayPause, playNextInQueue } = usePlayer();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const isCurrent = currentTrack?.id === track.id;
   const artUrl = getArtworkUrl(track.artworkId);
@@ -155,10 +157,10 @@ export const TrackRow: React.FC<TrackRowProps> = ({
         </div>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 4, position: 'relative' }}>
         <span
           className="tabular-nums"
-          style={{ fontSize: 12, color: 'var(--text-muted)', marginRight: 6 }}
+          style={{ fontSize: 12, color: 'var(--text-muted)', marginRight: 4 }}
         >
           {formatDuration(track.duration)}
         </span>
@@ -172,46 +174,122 @@ export const TrackRow: React.FC<TrackRowProps> = ({
           <Heart size={16} fill={track.isFavourite ? 'currentColor' : 'none'} />
         </button>
 
+        <div className="track-row-secondary-actions">
+          <button
+            className="icon-btn icon-btn-sm"
+            onClick={() => playNextInQueue(track)}
+            aria-label={`Play ${track.title} next`}
+            title="Play next"
+          >
+            <ListPlus size={16} />
+          </button>
+
+          {onAddToPlaylist && (
+            <button
+              className="icon-btn icon-btn-sm"
+              onClick={() => onAddToPlaylist(track)}
+              aria-label={`Add ${track.title} to playlist`}
+              title="Add to playlist"
+            >
+              <Plus size={16} />
+            </button>
+          )}
+
+          {onEditMetadata && (
+            <button
+              className="icon-btn icon-btn-sm"
+              onClick={() => onEditMetadata(track)}
+              aria-label={`Edit metadata for ${track.title}`}
+              title="Edit info"
+            >
+              <Edit3 size={15} />
+            </button>
+          )}
+
+          {onDelete && (
+            <button
+              className="icon-btn icon-btn-sm"
+              onClick={() => onDelete(track)}
+              aria-label={`Delete ${track.title}`}
+              title="Remove from library"
+            >
+              <Trash2 size={15} />
+            </button>
+          )}
+        </div>
+
         <button
-          className="icon-btn icon-btn-sm"
-          onClick={() => playNextInQueue(track)}
-          aria-label={`Play ${track.title} next`}
-          title="Play next"
+          className="icon-btn icon-btn-sm track-row-more-btn"
+          onClick={() => setMenuOpen((o) => !o)}
+          aria-label={`More actions for ${track.title}`}
+          aria-expanded={menuOpen}
         >
-          <ListPlus size={16} />
+          <MoreHorizontal size={16} />
         </button>
 
-        {onAddToPlaylist && (
-          <button
-            className="icon-btn icon-btn-sm"
-            onClick={() => onAddToPlaylist(track)}
-            aria-label={`Add ${track.title} to playlist`}
-            title="Add to playlist"
+        {menuOpen && (
+          <div
+            className="surface-panel"
+            style={{
+              position: 'absolute',
+              right: 0,
+              top: '100%',
+              zIndex: 'var(--z-drawer)' as unknown as number,
+              padding: 6,
+              minWidth: 170,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 2,
+              boxShadow: 'var(--shadow-lg)',
+            }}
           >
-            <Plus size={16} />
-          </button>
-        )}
-
-        {onEditMetadata && (
-          <button
-            className="icon-btn icon-btn-sm"
-            onClick={() => onEditMetadata(track)}
-            aria-label={`Edit metadata for ${track.title}`}
-            title="Edit info"
-          >
-            <Edit3 size={15} />
-          </button>
-        )}
-
-        {onDelete && (
-          <button
-            className="icon-btn icon-btn-sm"
-            onClick={() => onDelete(track)}
-            aria-label={`Delete ${track.title}`}
-            title="Remove from library"
-          >
-            <Trash2 size={15} />
-          </button>
+            <button
+              className="btn btn-ghost"
+              style={{ justifyContent: 'flex-start', minHeight: 38, fontSize: 13 }}
+              onClick={() => {
+                setMenuOpen(false);
+                playNextInQueue(track);
+              }}
+            >
+              <ListPlus size={15} /> Play Next
+            </button>
+            {onAddToPlaylist && (
+              <button
+                className="btn btn-ghost"
+                style={{ justifyContent: 'flex-start', minHeight: 38, fontSize: 13 }}
+                onClick={() => {
+                  setMenuOpen(false);
+                  onAddToPlaylist(track);
+                }}
+              >
+                <Plus size={15} /> Add to Playlist
+              </button>
+            )}
+            {onEditMetadata && (
+              <button
+                className="btn btn-ghost"
+                style={{ justifyContent: 'flex-start', minHeight: 38, fontSize: 13 }}
+                onClick={() => {
+                  setMenuOpen(false);
+                  onEditMetadata(track);
+                }}
+              >
+                <Edit3 size={15} /> Edit Info
+              </button>
+            )}
+            {onDelete && (
+              <button
+                className="btn btn-ghost"
+                style={{ justifyContent: 'flex-start', minHeight: 38, fontSize: 13, color: 'var(--danger)' }}
+                onClick={() => {
+                  setMenuOpen(false);
+                  onDelete(track);
+                }}
+              >
+                <Trash2 size={15} /> Remove
+              </button>
+            )}
+          </div>
         )}
       </div>
     </div>

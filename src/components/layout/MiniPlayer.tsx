@@ -94,7 +94,7 @@ export const MiniPlayer: React.FC = () => {
         </button>
 
         <button
-          className="icon-btn icon-btn-sm"
+          className="icon-btn icon-btn-sm mini-player-hide-compact"
           onClick={playPrevious}
           aria-label="Previous track"
         >
@@ -108,8 +108,6 @@ export const MiniPlayer: React.FC = () => {
           style={{
             backgroundColor: 'var(--accent)',
             color: 'var(--accent-contrast)',
-            width: 40,
-            height: 40,
           }}
         >
           {isPlaying ? <Pause size={18} /> : <Play size={18} style={{ marginLeft: 2 }} />}
@@ -124,7 +122,7 @@ export const MiniPlayer: React.FC = () => {
         </button>
 
         <button
-          className="icon-btn icon-btn-sm"
+          className="icon-btn icon-btn-sm mini-player-hide-compact"
           onClick={() => setQueueOpen(true)}
           aria-label="Open playback queue"
         >
@@ -132,7 +130,7 @@ export const MiniPlayer: React.FC = () => {
         </button>
 
         <button
-          className="icon-btn icon-btn-sm"
+          className="icon-btn icon-btn-sm mini-player-hide-compact"
           onClick={() => setNowPlayingOpen(true)}
           aria-label="Expand player"
         >

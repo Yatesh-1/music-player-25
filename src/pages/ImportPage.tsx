@@ -28,6 +28,7 @@ export const ImportPage: React.FC<ImportPageProps> = ({ onNavigate }) => {
 
   const [progress, setProgress] = useState<ImportProgress | null>(null);
   const [importing, setImporting] = useState(false);
+  const [dragActive, setDragActive] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
   const folderFallbackInputRef = useRef<HTMLInputElement | null>(null);
@@ -128,6 +129,26 @@ export const ImportPage: React.FC<ImportPageProps> = ({ onNavigate }) => {
     abortRef.current?.abort();
   };
 
+  const handleDrop = async (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setDragActive(false);
+    if (importing) return;
+    const files = Array.from(e.dataTransfer.files || []);
+    if (files.length === 0) return;
+
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setImporting(true);
+
+    if (files.length === 1 && files[0].name.toLowerCase().endsWith('.zip')) {
+      const result = await importFromZipFile(files[0], setProgress, controller.signal);
+      await finishImport(result);
+    } else {
+      const result = await importFromFileList(files, 'files', setProgress, controller.signal);
+      await finishImport(result);
+    }
+  };
+
   const folderSupported = caps.supportsDirectoryPicker || caps.supportsWebkitDirectory;
 
   return (
@@ -208,6 +229,24 @@ export const ImportPage: React.FC<ImportPageProps> = ({ onNavigate }) => {
         onChange={handleZipChange}
         data-testid="zip-file-input"
       />
+
+      {/* Desktop Drag-and-Drop Zone */}
+      <div
+        className={`drop-zone ${dragActive ? 'active' : ''}`}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragActive(true);
+        }}
+        onDragLeave={() => setDragActive(false)}
+        onDrop={handleDrop}
+      >
+        <p style={{ margin: 0, fontWeight: 600, fontSize: 14 }}>
+          Drag and drop audio files or a .zip music archive here
+        </p>
+        <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--text-secondary)' }}>
+          Or choose one of the three import methods below.
+        </p>
+      </div>
 
       {/* Unified 3-method import grid */}
       <div

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ToastContainer } from './components/common/ToastContainer';
 import { MiniPlayer } from './components/layout/MiniPlayer';
 import { MobileNav } from './components/layout/MobileNav';
+import { MobileTopBar } from './components/layout/MobileTopBar';
 import { Sidebar } from './components/layout/Sidebar';
 import { NowPlayingModal } from './components/player/NowPlayingModal';
 import { QueueDrawer } from './components/player/QueueDrawer';
@@ -21,6 +22,7 @@ import type { RouteView } from './types/music';
 const AppContent: React.FC = () => {
   const [route, setRoute] = useState<RouteView>('home');
   const [selectedPlaylistId, setSelectedPlaylistId] = useState<string | null>(null);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const { setQueueOpen } = usePlayer();
 
   useEffect(() => {
@@ -96,9 +98,17 @@ const AppContent: React.FC = () => {
   };
 
   return (
-    <div className="app-shell">
-      <Sidebar activeRoute={route} onNavigate={handleNavigate} />
-      <main className="main-area">{renderPage()}</main>
+    <div className={`app-shell ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
+      <Sidebar
+        activeRoute={route}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+        onNavigate={handleNavigate}
+      />
+      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+        <MobileTopBar activeRoute={route} onNavigate={handleNavigate} />
+        <main className="main-area">{renderPage()}</main>
+      </div>
       <MiniPlayer />
       <MobileNav activeRoute={route} onNavigate={handleNavigate} />
       <NowPlayingModal />

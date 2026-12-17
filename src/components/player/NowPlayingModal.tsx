@@ -560,13 +560,7 @@ export const NowPlayingModal: React.FC = () => {
               </div>
             </div>
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: `repeat(${eqBands.length}, minmax(0, 1fr))`,
-                gap: 6,
-              }}
-            >
+            <div className="eq-sliders-grid">
               {eqBands.map((band, idx) => (
                 <div
                   key={band.frequency}
