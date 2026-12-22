@@ -68,35 +68,61 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     <div className="page-container">
       {/* Editorial Hero Stage */}
       <section className="hero-stage" aria-label="Sonora Music Hero">
-        <div style={{ position: 'relative', zIndex: 1 }}>
+        <div style={{ position: 'relative', zIndex: 2 }}>
+          <div className="hero-pill">
+            <span>Personal Audio</span>
+            <span>·</span>
+            <span>100% Offline PWA</span>
+          </div>
           <h1 className="hero-headline">
-            Your Music.
+            The Night
             <br />
-            Always Offline.
+            Has A Sound.
           </h1>
           <p
             style={{
-              margin: '12px 0 18px',
-              maxWidth: 460,
+              margin: '14px 0 20px',
+              maxWidth: 440,
               fontSize: 14,
-              color: 'rgba(250, 244, 240, 0.85)',
+              color: 'rgba(250, 244, 240, 0.88)',
             }}
           >
-            Personal audio library with folder hierarchy, automatic video-to-audio import, and
-            studio EQ — stored privately on your device.
+            Your personal music collection, folders, and video-extracted tracks — stored privately
+            on your device with zero subscriptions.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            <button className="btn btn-primary" onClick={() => onNavigate('import')}>
-              <FolderOpen size={17} />
+            <button
+              className="btn"
+              style={{
+                backgroundColor: '#faf4f0',
+                color: '#110706',
+                borderRadius: 'var(--radius-sm)',
+                fontWeight: 800,
+                textTransform: 'uppercase',
+                fontSize: 12,
+                letterSpacing: '0.03em',
+              }}
+              onClick={() => onNavigate('import')}
+            >
+              <FolderOpen size={16} />
               Import Music
             </button>
             {tracks.length > 0 && (
               <button
-                className="btn btn-secondary"
-                style={{ backgroundColor: 'rgba(17, 7, 6, 0.72)', color: '#faf4f0', borderColor: 'rgba(250, 232, 224, 0.25)' }}
+                className="btn"
+                style={{
+                  backgroundColor: 'rgba(17, 7, 6, 0.85)',
+                  color: '#faf4f0',
+                  border: '1px solid rgba(250, 232, 224, 0.3)',
+                  borderRadius: 'var(--radius-sm)',
+                  fontWeight: 800,
+                  textTransform: 'uppercase',
+                  fontSize: 12,
+                  letterSpacing: '0.03em',
+                }}
                 onClick={handleShuffleAll}
               >
-                <Shuffle size={17} />
+                <Shuffle size={16} />
                 Shuffle All
               </button>
             )}
@@ -112,61 +138,89 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 : playTrack(featuredTrack, recentlyAdded.length ? recentlyAdded : tracks)
             }
           >
-            <div className="artwork-box" style={{ width: 64, height: 64 }}>
-              {featuredArt ? <img src={featuredArt} alt="" /> : <Music size={26} />}
+            <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', overflow: 'hidden', borderRadius: 2, backgroundColor: '#24130f', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              {featuredArt ? (
+                <img src={featuredArt} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              ) : (
+                <Music size={34} style={{ color: 'var(--accent)' }} />
+              )}
+              <span className="nocteva-card-badge" style={{ backgroundColor: 'var(--accent)', color: '#110706' }}>
+                {currentTrack ? (isPlaying ? 'Playing' : 'Paused') : 'Featured'}
+              </span>
             </div>
-            <div style={{ minWidth: 0, flex: 1 }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase' }}>
-                {currentTrack ? (isPlaying ? 'Now Playing' : 'Resume Track') : 'Featured Track'}
+            <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 10 }}>
+              <div style={{ minWidth: 0 }}>
+                <div className="truncate" style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 900, textTransform: 'uppercase' }}>
+                  {featuredTrack.title}
+                </div>
+                <div className="truncate" style={{ fontSize: 11, color: 'rgba(250, 244, 240, 0.72)', textTransform: 'uppercase' }}>
+                  {featuredTrack.artist} · {featuredTrack.format}
+                </div>
               </div>
-              <div className="truncate" style={{ fontSize: 15, fontWeight: 700, marginTop: 2 }}>
-                {featuredTrack.title}
-              </div>
-              <div className="truncate" style={{ fontSize: 12, color: 'rgba(250, 244, 240, 0.72)' }}>
-                {featuredTrack.artist} · {featuredTrack.format}
-              </div>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 900, color: 'var(--accent)', flexShrink: 0 }}>
+                <Play size={22} />
+              </span>
             </div>
-            <Play size={20} style={{ color: 'var(--accent)', flexShrink: 0 }} />
           </button>
         ) : (
-          <div className="hero-pass-card" style={{ justifyContent: 'space-between' }}>
-            <div>
-              <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase' }}>
-                Ready Offline
-              </div>
-              <div style={{ fontSize: 15, fontWeight: 700, marginTop: 2 }}>
-                Import Folders, Songs, ZIP or MP4
+          <div className="hero-pass-card">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span className="nocteva-card-badge" style={{ position: 'static', backgroundColor: 'var(--accent)', color: '#110706' }}>
+                Offline Pass
+              </span>
+              <div style={{ display: 'flex', gap: 2 }}>
+                <button
+                  className="icon-btn icon-btn-sm"
+                  onClick={() => onNavigate('cloud-sync')}
+                  aria-label="Cloud Sync"
+                  style={{ color: '#faf4f0' }}
+                >
+                  <Cloud size={17} />
+                </button>
+                <button
+                  className="icon-btn icon-btn-sm"
+                  onClick={() => onNavigate('storage')}
+                  aria-label="Storage Manager"
+                  style={{ color: '#faf4f0' }}
+                >
+                  <HardDrive size={17} />
+                </button>
+                <button
+                  className="icon-btn icon-btn-sm"
+                  onClick={() => onNavigate('settings')}
+                  aria-label="Settings"
+                  style={{ color: '#faf4f0' }}
+                >
+                  <Settings size={17} />
+                </button>
               </div>
             </div>
-            <div style={{ display: 'flex', gap: 4 }}>
-              <button
-                className="icon-btn icon-btn-sm"
-                onClick={() => onNavigate('cloud-sync')}
-                aria-label="Cloud Sync"
-                style={{ color: '#faf4f0' }}
-              >
-                <Cloud size={18} />
-              </button>
-              <button
-                className="icon-btn icon-btn-sm"
-                onClick={() => onNavigate('storage')}
-                aria-label="Storage Manager"
-                style={{ color: '#faf4f0' }}
-              >
-                <HardDrive size={18} />
-              </button>
-              <button
-                className="icon-btn icon-btn-sm"
-                onClick={() => onNavigate('settings')}
-                aria-label="Settings"
-                style={{ color: '#faf4f0' }}
-              >
-                <Settings size={18} />
-              </button>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 900, textTransform: 'uppercase' }}>
+              Folders · MP3 · FLAC · MP4
+            </div>
+            <div style={{ fontSize: 12, color: 'rgba(250, 244, 240, 0.74)' }}>
+              Import your first folder or video songs to start listening offline.
             </div>
           </div>
         )}
       </section>
+
+      {/* Angled Marquee Strip */}
+      <div className="nocteva-ticker-wrap" aria-hidden="true">
+        <div className="nocteva-ticker-band">
+          <span>SONORA AUDIO</span>
+          <span>✦</span>
+          <span>OFFLINE LIBRARY</span>
+          <span>✦</span>
+          <span>FOLDER HIERARCHY</span>
+          <span>✦</span>
+          <span>VIDEO TO AUDIO</span>
+          <span>✦</span>
+          <span>10-BAND STUDIO EQ</span>
+          <span>✦</span>
+          <span>ZERO ADS</span>
+        </div>
+      </div>
 
       {tracks.length === 0 ? (
         <EmptyState
@@ -300,12 +354,21 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </section>
           )}
 
-          {/* Recently Added */}
+          {/* Recently Added (Nocteva Editorial Card Grid) */}
           <section>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-              <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>Recently Added</h2>
-              <button className="btn btn-ghost" style={{ minHeight: 32, fontSize: 13 }} onClick={() => onNavigate('songs')}>
-                All songs
+            <div className="nocteva-section-head">
+              <div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase' }}>
+                  Your Collection
+                </div>
+                <h2 className="nocteva-section-title">New Tracks. Louder Nights.</h2>
+              </div>
+              <button
+                className="btn btn-secondary"
+                style={{ minHeight: 36, fontSize: 12, textTransform: 'uppercase', borderRadius: 'var(--radius-sm)' }}
+                onClick={() => onNavigate('songs')}
+              >
+                View All Songs
               </button>
             </div>
             <div className="media-grid">
@@ -314,17 +377,35 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 return (
                   <button
                     key={track.id}
-                    className="media-card"
+                    className="nocteva-card"
                     onClick={() => playTrack(track, recentlyAdded)}
                   >
-                    <div className="artwork-box">
-                      {artUrl ? <img src={artUrl} alt="" /> : <Music size={32} />}
+                    <div className="nocteva-card-art">
+                      {artUrl ? <img src={artUrl} alt="" /> : <Music size={38} style={{ color: '#faf4f0', opacity: 0.7 }} />}
+                      <span className="nocteva-card-badge">{track.format}</span>
                     </div>
-                    <div style={{ minWidth: 0, width: '100%' }}>
-                      <div className="truncate" style={{ fontWeight: 600, fontSize: 14 }}>
+                    <div style={{ padding: '12px 12px 14px', minWidth: 0, width: '100%' }}>
+                      <div
+                        className="truncate"
+                        style={{
+                          fontFamily: 'var(--font-display)',
+                          fontWeight: 900,
+                          fontSize: 16,
+                          textTransform: 'uppercase',
+                        }}
+                      >
                         {track.title}
                       </div>
-                      <div className="truncate" style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+                      <div
+                        className="truncate"
+                        style={{
+                          fontSize: 11,
+                          color: 'var(--accent)',
+                          fontWeight: 600,
+                          marginTop: 4,
+                          textTransform: 'uppercase',
+                        }}
+                      >
                         {track.artist}
                       </div>
                     </div>

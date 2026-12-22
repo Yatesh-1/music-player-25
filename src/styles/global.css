@@ -193,61 +193,174 @@ img {
   min-width: 0;
 }
 
-/* Editorial Hero Stage (inspired by Nocteva Desktop / Tablet / Mobile) */
+/* Editorial Hero Stage (exact Nocteva Desktop / Tablet / Mobile aesthetic) */
 .hero-stage {
   position: relative;
   overflow: hidden;
-  background: var(--hero-glow);
+  background: radial-gradient(circle at 22% 28%, #d93814 0%, #7d1b07 52%, #240905 100%);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  padding: clamp(20px, 3.5vw, 36px);
+  border-radius: var(--radius-sm);
+  padding: clamp(22px, 4vw, 44px);
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-  align-items: center;
-  gap: clamp(16px, 3vw, 28px);
-  margin-bottom: 24px;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: clamp(18px, 3vw, 32px);
+  margin-bottom: 0;
   color: #faf4f0;
+  min-height: clamp(320px, 42vw, 440px);
 }
 
 .hero-stage::after {
   content: '';
   position: absolute;
-  top: -20%;
-  right: 18%;
-  width: 56px;
-  height: 150%;
-  background: rgba(250, 244, 240, 0.08);
-  transform: rotate(18deg);
+  top: -25%;
+  right: 20%;
+  width: clamp(38px, 6vw, 72px);
+  height: 160%;
+  background: #faf4f0;
+  transform: rotate(22deg);
   pointer-events: none;
+  opacity: 0.94;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  background-color: rgba(17, 7, 6, 0.72);
+  border: 1px solid rgba(250, 244, 240, 0.2);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
 }
 
 .hero-headline {
   margin: 0;
-  font-size: clamp(28px, 4.6vw, 50px);
-  line-height: 0.96;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 6.2vw, 76px);
+  line-height: 0.92;
   font-weight: 900;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
   overflow-wrap: break-word;
 }
 
 .hero-pass-card {
   position: relative;
-  z-index: 1;
-  background-color: rgba(17, 7, 6, 0.82);
-  border: 1px solid rgba(250, 232, 224, 0.2);
-  border-radius: var(--radius-md);
+  z-index: 2;
+  background-color: rgba(17, 7, 6, 0.92);
+  border: 1px solid rgba(250, 232, 224, 0.26);
+  border-radius: var(--radius-sm);
   padding: 14px;
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  gap: 10px;
   text-align: left;
   color: #faf4f0;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Crossed Angled Ticker Strip */
+.nocteva-ticker-wrap {
+  position: relative;
+  overflow: hidden;
+  margin: 14px 0 28px;
+  padding: 10px 0;
+}
+
+.nocteva-ticker-band {
+  background-color: var(--accent);
+  color: #110706;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(13px, 1.4vw, 16px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 7px 14px;
+  transform: rotate(-1.3deg);
+  display: flex;
+  gap: 18px;
+  overflow: hidden;
+}
+
+.nocteva-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.nocteva-section-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 0.95;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.nocteva-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.nocteva-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.nocteva-card-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.2;
+  background: radial-gradient(circle at 50% 42%, #ea4c1d 0%, #5c1607 58%, #180a08 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.nocteva-card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nocteva-card-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #faf4f0;
+  color: #110706;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 2px;
+  text-transform: uppercase;
 }
 
 @container (max-width: 680px) {
   .hero-stage {
     grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .hero-stage::after {
+    right: 6%;
+    width: 36px;
   }
 }
 
