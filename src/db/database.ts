@@ -24,7 +24,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   shuffle: false,
   repeatMode: 'off',
   autoplayEnabled: true,
-  autoplaySource: 'queue',
+  autoplaySource: 'library-all',
   stopAfterCurrent: false,
   stopAfterPlaylist: false,
   dspBypassAll: false,

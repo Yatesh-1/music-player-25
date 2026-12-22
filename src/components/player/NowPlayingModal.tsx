@@ -3,6 +3,7 @@ import {
   Bookmark,
   ChevronDown,
   Heart,
+  Infinity as InfinityIcon,
   ListOrdered,
   Moon,
   Music,
@@ -45,6 +46,7 @@ export const NowPlayingModal: React.FC = () => {
     playbackRate,
     shuffle,
     repeatMode,
+    autoplayEnabled,
     stopAfterCurrent,
     dspBypassAll,
     eqEnabled,
@@ -354,6 +356,22 @@ export const NowPlayingModal: React.FC = () => {
               <option value={1.5}>1.5x</option>
               <option value={2}>2.0x</option>
             </select>
+
+            <button
+              className={`btn ${autoplayEnabled ? 'btn-primary' : 'btn-secondary'}`}
+              onClick={() =>
+                updatePlayerSettings({
+                  autoplayEnabled: !autoplayEnabled,
+                  autoplaySource: 'library-all',
+                })
+              }
+              style={{ minHeight: 34, padding: '0 10px', fontSize: 13 }}
+              aria-label="Toggle Autoplay"
+              aria-pressed={autoplayEnabled}
+            >
+              <InfinityIcon size={14} />
+              Autoplay
+            </button>
 
             <button
               className={`btn ${activePanel === 'bookmarks' ? 'btn-primary' : 'btn-secondary'}`}
