@@ -25,6 +25,11 @@ export function stripExtension(fileName: string): string {
   return idx > 0 ? fileName.slice(0, idx) : fileName;
 }
 
+export function stripLeadingTrackNumber(title: string): string {
+  const cleaned = title.replace(/^\s*\d{1,3}\s*[-._)]\s+/, '').trim();
+  return cleaned.length > 0 ? cleaned : title;
+}
+
 export function getFileExtension(fileName: string): string {
   const idx = fileName.lastIndexOf('.');
   if (idx === -1 || idx === fileName.length - 1) return '';

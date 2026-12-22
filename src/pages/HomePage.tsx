@@ -16,6 +16,7 @@ import { recommendTracksFromLibrary } from '../services/queueManager';
 import { useLibrary } from '../state/LibraryContext';
 import { usePlayer } from '../state/PlayerContext';
 import type { RouteView } from '../types/music';
+import { stripLeadingTrackNumber } from '../utils/sanitize';
 
 interface HomePageProps {
   onNavigate: (route: RouteView) => void;
@@ -150,7 +151,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 10 }}>
               <div style={{ minWidth: 0 }}>
                 <div className="truncate" style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 900, textTransform: 'uppercase' }}>
-                  {featuredTrack.title}
+                  {stripLeadingTrackNumber(featuredTrack.title)}
                 </div>
                 <div className="truncate" style={{ fontSize: 11, color: 'rgba(250, 244, 240, 0.72)', textTransform: 'uppercase' }}>
                   {featuredTrack.artist} · {featuredTrack.format}
@@ -397,7 +398,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                           textTransform: 'uppercase',
                         }}
                       >
-                        {track.title}
+                        {stripLeadingTrackNumber(track.title)}
                       </div>
                       <div
                         className="truncate"
@@ -431,7 +432,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <button className="nocteva-card" onClick={() => onNavigate('songs')}>
                 <div className="nocteva-card-art" style={{ aspectRatio: '16 / 10' }}>
                   <Music size={34} style={{ color: '#faf4f0', opacity: 0.8 }} />
-                  <span className="nocteva-num-badge">01</span>
                 </div>
                 <div style={{ padding: 14 }}>
                   <div style={{ fontFamily: 'var(--font-display)', fontSize: 19, fontWeight: 900, textTransform: 'uppercase' }}>
@@ -446,7 +446,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <button className="nocteva-card" onClick={() => onNavigate('folders')}>
                 <div className="nocteva-card-art" style={{ aspectRatio: '16 / 10' }}>
                   <FolderOpen size={34} style={{ color: '#faf4f0', opacity: 0.8 }} />
-                  <span className="nocteva-num-badge">02</span>
                 </div>
                 <div style={{ padding: 14 }}>
                   <div style={{ fontFamily: 'var(--font-display)', fontSize: 19, fontWeight: 900, textTransform: 'uppercase' }}>
@@ -461,7 +460,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <button className="nocteva-card" onClick={() => onNavigate('playlists')}>
                 <div className="nocteva-card-art" style={{ aspectRatio: '16 / 10' }}>
                   <Heart size={34} style={{ color: '#faf4f0', opacity: 0.8 }} />
-                  <span className="nocteva-num-badge">03</span>
                 </div>
                 <div style={{ padding: 14 }}>
                   <div style={{ fontFamily: 'var(--font-display)', fontSize: 19, fontWeight: 900, textTransform: 'uppercase' }}>

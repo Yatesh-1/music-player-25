@@ -14,6 +14,7 @@ import { useLibrary } from '../../state/LibraryContext';
 import { usePlayer } from '../../state/PlayerContext';
 import type { Track } from '../../types/music';
 import { formatDuration } from '../../utils/formatTime';
+import { stripLeadingTrackNumber } from '../../utils/sanitize';
 
 interface TrackRowProps {
   track: Track;
@@ -145,7 +146,7 @@ export const TrackRow: React.FC<TrackRowProps> = ({
             gap: 6,
           }}
         >
-          <span className="truncate">{track.title}</span>
+          <span className="truncate">{stripLeadingTrackNumber(track.title)}</span>
           {!track.playable && (
             <span
               title={track.playabilityReason || 'Unsupported codec in this browser'}
