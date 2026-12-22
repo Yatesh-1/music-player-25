@@ -61,53 +61,112 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     playTrack(shuffled[0], shuffled);
   };
 
+  const featuredTrack = currentTrack || recentlyAdded[0] || null;
+  const featuredArt = featuredTrack ? getArtworkUrl(featuredTrack.artworkId) : undefined;
+
   return (
     <div className="page-container">
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">Your Personal Music</h1>
-          <p className="page-subtitle">
-            Offline-first local library stored privately on this device.
+      {/* Editorial Hero Stage */}
+      <section className="hero-stage" aria-label="Sonora Music Hero">
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <h1 className="hero-headline">
+            Your Music.
+            <br />
+            Always Offline.
+          </h1>
+          <p
+            style={{
+              margin: '12px 0 18px',
+              maxWidth: 460,
+              fontSize: 14,
+              color: 'rgba(250, 244, 240, 0.85)',
+            }}
+          >
+            Personal audio library with folder hierarchy, automatic video-to-audio import, and
+            studio EQ — stored privately on your device.
           </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <button className="btn btn-primary" onClick={() => onNavigate('import')}>
+              <FolderOpen size={17} />
+              Import Music
+            </button>
+            {tracks.length > 0 && (
+              <button
+                className="btn btn-secondary"
+                style={{ backgroundColor: 'rgba(17, 7, 6, 0.72)', color: '#faf4f0', borderColor: 'rgba(250, 232, 224, 0.25)' }}
+                onClick={handleShuffleAll}
+              >
+                <Shuffle size={17} />
+                Shuffle All
+              </button>
+            )}
+          </div>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-          <button className="btn btn-primary" onClick={() => onNavigate('import')}>
-            <FolderOpen size={17} />
-            Import Music
-          </button>
-          {tracks.length > 0 && (
-            <button className="btn btn-secondary" onClick={handleShuffleAll}>
-              <Shuffle size={17} />
-              Shuffle All
-            </button>
-          )}
+        {featuredTrack ? (
           <button
-            className="icon-btn"
-            onClick={() => onNavigate('cloud-sync')}
-            aria-label="Cloud Sync"
-            title="Cloud Sync"
+            className="hero-pass-card"
+            onClick={() =>
+              currentTrack
+                ? togglePlayPause()
+                : playTrack(featuredTrack, recentlyAdded.length ? recentlyAdded : tracks)
+            }
           >
-            <Cloud size={19} />
+            <div className="artwork-box" style={{ width: 64, height: 64 }}>
+              {featuredArt ? <img src={featuredArt} alt="" /> : <Music size={26} />}
+            </div>
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase' }}>
+                {currentTrack ? (isPlaying ? 'Now Playing' : 'Resume Track') : 'Featured Track'}
+              </div>
+              <div className="truncate" style={{ fontSize: 15, fontWeight: 700, marginTop: 2 }}>
+                {featuredTrack.title}
+              </div>
+              <div className="truncate" style={{ fontSize: 12, color: 'rgba(250, 244, 240, 0.72)' }}>
+                {featuredTrack.artist} · {featuredTrack.format}
+              </div>
+            </div>
+            <Play size={20} style={{ color: 'var(--accent)', flexShrink: 0 }} />
           </button>
-          <button
-            className="icon-btn"
-            onClick={() => onNavigate('storage')}
-            aria-label="Storage Manager"
-            title="Storage Manager"
-          >
-            <HardDrive size={19} />
-          </button>
-          <button
-            className="icon-btn"
-            onClick={() => onNavigate('settings')}
-            aria-label="Settings"
-            title="Settings"
-          >
-            <Settings size={19} />
-          </button>
-        </div>
-      </div>
+        ) : (
+          <div className="hero-pass-card" style={{ justifyContent: 'space-between' }}>
+            <div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase' }}>
+                Ready Offline
+              </div>
+              <div style={{ fontSize: 15, fontWeight: 700, marginTop: 2 }}>
+                Import Folders, Songs, ZIP or MP4
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 4 }}>
+              <button
+                className="icon-btn icon-btn-sm"
+                onClick={() => onNavigate('cloud-sync')}
+                aria-label="Cloud Sync"
+                style={{ color: '#faf4f0' }}
+              >
+                <Cloud size={18} />
+              </button>
+              <button
+                className="icon-btn icon-btn-sm"
+                onClick={() => onNavigate('storage')}
+                aria-label="Storage Manager"
+                style={{ color: '#faf4f0' }}
+              >
+                <HardDrive size={18} />
+              </button>
+              <button
+                className="icon-btn icon-btn-sm"
+                onClick={() => onNavigate('settings')}
+                aria-label="Settings"
+                style={{ color: '#faf4f0' }}
+              >
+                <Settings size={18} />
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
 
       {tracks.length === 0 ? (
         <EmptyState

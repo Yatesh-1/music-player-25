@@ -186,10 +186,69 @@ img {
 .page-title {
   margin: 0;
   font-size: var(--text-title);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
   overflow-wrap: break-word;
   min-width: 0;
+}
+
+/* Editorial Hero Stage (inspired by Nocteva Desktop / Tablet / Mobile) */
+.hero-stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--hero-glow);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3.5vw, 36px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 28px);
+  margin-bottom: 24px;
+  color: #faf4f0;
+}
+
+.hero-stage::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: 18%;
+  width: 56px;
+  height: 150%;
+  background: rgba(250, 244, 240, 0.08);
+  transform: rotate(18deg);
+  pointer-events: none;
+}
+
+.hero-headline {
+  margin: 0;
+  font-size: clamp(28px, 4.6vw, 50px);
+  line-height: 0.96;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.hero-pass-card {
+  position: relative;
+  z-index: 1;
+  background-color: rgba(17, 7, 6, 0.82);
+  border: 1px solid rgba(250, 232, 224, 0.2);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  color: #faf4f0;
+}
+
+@container (max-width: 680px) {
+  .hero-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .page-subtitle {

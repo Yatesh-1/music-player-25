@@ -26,7 +26,7 @@ test.describe('Sonora Personal Music Player E2E', () => {
     context,
   }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Your Personal Music' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Your Music/i })).toBeVisible();
 
     // Verify no horizontal overflow on this viewport
     const overflow = await page.evaluate(
@@ -89,7 +89,7 @@ test.describe('Sonora Personal Music Player E2E', () => {
     // Go offline and verify library & app still work without network
     await context.setOffline(true);
     await page.getByRole('button', { name: 'Home' }).first().click();
-    await expect(page.getByRole('heading', { name: 'Your Personal Music' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Your Music/i })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Songs 2' })).toBeVisible();
   });
 });
