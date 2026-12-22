@@ -293,51 +293,63 @@ export const PlaylistsPage: React.FC<PlaylistsPageProps> = ({
                     </button>
                   </form>
                 ) : (
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                     <button
                       onClick={() => onSelectPlaylist(pl.id)}
-                      style={{ minWidth: 0, textAlign: 'left', flex: 1 }}
+                      style={{ minWidth: 0, textAlign: 'left', width: '100%' }}
                     >
-                      <div className="truncate" style={{ fontWeight: 600, fontSize: 14 }}>
+                      <div
+                        className="truncate"
+                        style={{
+                          fontFamily: 'var(--font-display)',
+                          fontWeight: 900,
+                          fontSize: 16,
+                          textTransform: 'uppercase',
+                        }}
+                      >
                         {pl.name}
                       </div>
                       <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
                         {pl.trackIds.length} {pl.trackIds.length === 1 ? 'track' : 'tracks'}
                       </div>
                     </button>
-                    <button
-                      className="icon-btn icon-btn-sm"
-                      onClick={() => duplicatePlaylist(pl.id)}
-                      aria-label={`Duplicate ${pl.name}`}
-                      title="Duplicate playlist"
-                    >
-                      <Copy size={14} />
-                    </button>
-                    <button
-                      className="icon-btn icon-btn-sm"
-                      onClick={() => exportPlaylistM3U(pl.id)}
-                      aria-label={`Export ${pl.name} as M3U`}
-                      title="Export M3U"
-                    >
-                      <Download size={14} />
-                    </button>
-                    <button
-                      className="icon-btn icon-btn-sm"
-                      onClick={() => {
-                        setRenamingId(pl.id);
-                        setRenameValue(pl.name);
-                      }}
-                      aria-label={`Rename ${pl.name}`}
-                    >
-                      <Edit2 size={14} />
-                    </button>
-                    <button
-                      className="icon-btn icon-btn-sm"
-                      onClick={() => setConfirmDelete(pl)}
-                      aria-label={`Delete ${pl.name}`}
-                    >
-                      <Trash2 size={14} />
-                    </button>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--border-subtle)', paddingTop: 4 }}>
+                      <button
+                        className="icon-btn icon-btn-sm"
+                        onClick={() => duplicatePlaylist(pl.id)}
+                        aria-label={`Duplicate ${pl.name}`}
+                        title="Duplicate playlist"
+                      >
+                        <Copy size={14} />
+                      </button>
+                      <button
+                        className="icon-btn icon-btn-sm"
+                        onClick={() => exportPlaylistM3U(pl.id)}
+                        aria-label={`Export ${pl.name} as M3U`}
+                        title="Export M3U"
+                      >
+                        <Download size={14} />
+                      </button>
+                      <button
+                        className="icon-btn icon-btn-sm"
+                        onClick={() => {
+                          setRenamingId(pl.id);
+                          setRenameValue(pl.name);
+                        }}
+                        aria-label={`Rename ${pl.name}`}
+                        title="Rename playlist"
+                      >
+                        <Edit2 size={14} />
+                      </button>
+                      <button
+                        className="icon-btn icon-btn-sm"
+                        onClick={() => setConfirmDelete(pl)}
+                        aria-label={`Delete ${pl.name}`}
+                        title="Delete playlist"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>
