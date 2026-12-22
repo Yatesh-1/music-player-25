@@ -4,7 +4,6 @@ import {
   Check,
   Edit3,
   Heart,
-  ListPlus,
   MoreHorizontal,
   Music,
   Play,
@@ -39,7 +38,7 @@ export const TrackRow: React.FC<TrackRowProps> = ({
   onDelete,
 }) => {
   const { getArtworkUrl, toggleFavourite } = useLibrary();
-  const { currentTrack, isPlaying, togglePlayPause, playNextInQueue } = usePlayer();
+  const { currentTrack, isPlaying, togglePlayPause } = usePlayer();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const isCurrent = currentTrack?.id === track.id;
@@ -182,15 +181,6 @@ export const TrackRow: React.FC<TrackRowProps> = ({
         </button>
 
         <div className="track-row-secondary-actions">
-          <button
-            className="icon-btn icon-btn-sm"
-            onClick={() => playNextInQueue(track)}
-            aria-label={`Play ${track.title} next`}
-            title="Play next"
-          >
-            <ListPlus size={16} />
-          </button>
-
           {onAddToPlaylist && (
             <button
               className="icon-btn icon-btn-sm"
@@ -250,16 +240,6 @@ export const TrackRow: React.FC<TrackRowProps> = ({
               boxShadow: 'var(--shadow-lg)',
             }}
           >
-            <button
-              className="btn btn-ghost"
-              style={{ justifyContent: 'flex-start', minHeight: 38, fontSize: 13 }}
-              onClick={() => {
-                setMenuOpen(false);
-                playNextInQueue(track);
-              }}
-            >
-              <ListPlus size={15} /> Play Next
-            </button>
             {onAddToPlaylist && (
               <button
                 className="btn btn-ghost"
