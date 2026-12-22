@@ -258,6 +258,50 @@ img {
   }
 }
 
+@keyframes eq-bounce {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes sheet-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.eq-bar {
+  width: 3px;
+  height: 100%;
+  background-color: var(--accent);
+  border-radius: 2px;
+  transform-origin: bottom center;
+  animation: eq-bounce 700ms ease-in-out infinite;
+}
+
+.eq-bar:nth-child(2) {
+  animation-delay: 180ms;
+}
+
+.eq-bar:nth-child(3) {
+  animation-delay: 340ms;
+}
+
 .hero-headline {
   margin: 0;
   font-family: var(--font-display);
@@ -367,6 +411,11 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 240ms ease;
+}
+
+.nocteva-card:hover .nocteva-card-art img {
+  transform: scale(1.04);
 }
 
 .nocteva-card-badge {
@@ -829,6 +878,7 @@ img {
   border-radius: var(--radius-lg);
   padding: 22px;
   box-shadow: var(--shadow-lg);
+  animation: sheet-enter 200ms ease-out both;
 }
 
 .now-playing-overlay {
@@ -840,6 +890,7 @@ img {
   flex-direction: column;
   padding: calc(14px + var(--safe-top)) calc(16px + var(--safe-right)) calc(20px + var(--safe-bottom)) calc(16px + var(--safe-left));
   overflow-y: auto;
+  animation: sheet-enter 220ms ease-out both;
 }
 
 /* EQ Grid */

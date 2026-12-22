@@ -7,7 +7,6 @@ import {
   ListPlus,
   MoreHorizontal,
   Music,
-  Pause,
   Play,
   Plus,
   Trash2,
@@ -112,14 +111,22 @@ export const TrackRow: React.FC<TrackRowProps> = ({
             style={{
               position: 'absolute',
               inset: 0,
-              backgroundColor: 'rgba(11, 12, 15, 0.55)',
+              backgroundColor: 'rgba(11, 12, 15, 0.62)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               color: 'var(--accent)',
             }}
           >
-            {isPlaying ? <Pause size={16} /> : <Play size={16} />}
+            {isPlaying ? (
+              <span className="eq-bars" aria-hidden="true">
+                <span className="eq-bar" />
+                <span className="eq-bar" />
+                <span className="eq-bar" />
+              </span>
+            ) : (
+              <Play size={16} />
+            )}
           </span>
         )}
       </button>
