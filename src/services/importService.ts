@@ -7,7 +7,7 @@ import {
   identifyVideoFormat,
 } from '../utils/audioFormats';
 import { computeAudioFingerprint, readBlobAsArrayBuffer } from '../utils/fingerprint';
-import { sanitizeFolderPath, sanitizeText } from '../utils/sanitize';
+import { generateId, sanitizeFolderPath, sanitizeText } from '../utils/sanitize';
 import { extractAudioMetadata } from './metadataService';
 import { extractAudioFromVideoBlob } from './videoAudioExtractor';
 
@@ -352,12 +352,12 @@ async function processDiscoveredFiles(
         progress.unplayableCount++;
       }
 
-      const blobId = crypto.randomUUID();
-      const trackId = crypto.randomUUID();
+      const blobId = generateId();
+      const trackId = generateId();
       let artworkId: string | undefined;
 
       if (meta.artworkBlob && meta.artworkMime) {
-        artworkId = crypto.randomUUID();
+        artworkId = generateId();
       }
 
       const track: Track = {

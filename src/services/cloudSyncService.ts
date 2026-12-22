@@ -6,6 +6,7 @@ import type {
   SyncQueueItem,
   Track,
 } from '../types/music';
+import { generateId } from '../utils/sanitize';
 
 export interface CloudSyncResult {
   status: 'synced' | 'offline' | 'disabled' | 'unauthorized' | 'error';
@@ -301,7 +302,7 @@ export async function enqueueSyncOperation(
   }
 
   const item: SyncQueueItem = {
-    id: crypto.randomUUID(),
+    id: generateId(),
     operation,
     entityId,
     payload,

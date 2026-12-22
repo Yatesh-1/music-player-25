@@ -8,6 +8,7 @@ import {
 import { triggerBlobDownload } from '../services/backupService';
 import { enqueueSyncOperation } from '../services/cloudSyncService';
 import type { HistoryEntry, Playlist, Track, TrackBookmark } from '../types/music';
+import { generateId } from '../utils/sanitize';
 
 export interface ToastMessage {
   id: string;
@@ -61,7 +62,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const requestedArtIds = useRef<Set<string>>(new Set());
 
   const showToast = useCallback((text: string, tone: ToastMessage['tone'] = 'info') => {
-    const id = crypto.randomUUID();
+    const id = generateId();
     setToasts((prev) => [...prev, { id, text, tone }]);
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -168,7 +169,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
     ) => {
       let artworkId: string | undefined;
       if (newArtworkBlob) {
-        artworkId = crypto.randomUUID();
+        artworkId = generateId();
         const buf = await newArtworkBlob.arrayBuffer();
         await db.artworks.put({
           id: artworkId,
@@ -223,7 +224,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
     async (name: string, initialTrackIds: string[] = [], description?: string): Promise<Playlist> => {
       const now = Date.now();
       const playlist: Playlist = {
-        id: crypto.randomUUID(),
+        id: generateId(),
         name: name.trim() || 'Untitled Playlist',
         description: description?.trim() || undefined,
         trackIds: initialTrackIds,
@@ -348,7 +349,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const addBookmark = useCallback(
     async (trackId: string, positionSec: number, label: string) => {
       const bm: TrackBookmark = {
-        id: crypto.randomUUID(),
+        id: generateId(),
         trackId,
         positionSec,
         label: label.trim() || 'Bookmark',
@@ -369,7 +370,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const recordPlay = useCallback(async (trackId: string) => {
     const now = Date.now();
     const entry: HistoryEntry = {
-      id: crypto.randomUUID(),
+      id: generateId(),
       trackId,
       playedAt: now,
     };
