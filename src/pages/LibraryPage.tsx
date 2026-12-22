@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  ArrowDownUp,
   CheckSquare,
   Disc3,
   Grid,
@@ -41,7 +42,6 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({ mode, onNavigate }) =>
   const { playTrack } = usePlayer();
 
   const [query, setQuery] = useState('');
-  const [formatFilter, setFormatFilter] = useState<string>('ALL');
   const [sortField, setSortField] = useState<SortField>('addedAt');
   const [sortDir, setSortDir] = useState<SortDirection>('desc');
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
@@ -90,11 +90,6 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({ mode, onNavigate }) =>
     return tracks;
   }, [mode, tracks, history]);
 
-  const availableFormats = useMemo(
-    () => Array.from(new Set(tracks.map((t) => t.format))).sort(),
-    [tracks]
-  );
-
   const filteredTracks = useMemo(() => {
     const q = query.trim().toLowerCase();
     let list = baseTracks;
@@ -103,10 +98,6 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({ mode, onNavigate }) =>
       list = list.filter(
         (t) => (t[activeGroupFilter.type] || t.artist) === activeGroupFilter.value
       );
-    }
-
-    if (formatFilter !== 'ALL') {
-      list = list.filter((t) => t.format === formatFilter);
     }
 
     if (q) {
@@ -136,7 +127,7 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({ mode, onNavigate }) =>
       }
       return sortDir === 'asc' ? cmp : -cmp;
     });
-  }, [baseTracks, activeGroupFilter, formatFilter, query, mode, sortField, sortDir]);
+  }, [baseTracks, activeGroupFilter, query, mode, sortField, sortDir]);
 
   const groupedCollections = useMemo(() => {
     if (
@@ -206,53 +197,65 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({ mode, onNavigate }) =>
 
   return (
     <div className="page-container">
-      <div className="page-header">
+      <div className="page-header" style={{ marginBottom: 14 }}>
         <div>
           <h1 className="page-title">
             {activeGroupFilter ? activeGroupFilter.value : titleMap[mode]}
           </h1>
           <p className="page-subtitle">
             {activeGroupFilter
-              ? `${filteredTracks.length} track(s)`
+              ? `${filteredTracks.length} tracks`
               : showGroupedGrid
                 ? `${groupedCollections.length} ${mode}`
-                : `${filteredTracks.length} track(s)`}
+                : `${filteredTracks.length} tracks`}
           </p>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           {activeGroupFilter && (
-            <button className="btn btn-secondary" onClick={() => setActiveGroupFilter(null)}>
-              Back to {titleMap[mode]}
+            <button
+              className="btn btn-secondary"
+              style={{ minHeight: 38, padding: '0 12px', fontSize: 13 }}
+              onClick={() => setActiveGroupFilter(null)}
+            >
+              Back
             </button>
           )}
           {!showGroupedGrid && filteredTracks.length > 0 && (
             <>
               <button
                 className="btn btn-primary"
+                style={{ minHeight: 38, padding: '0 14px', fontSize: 13 }}
                 onClick={() => playTrack(filteredTracks[0], filteredTracks)}
               >
-                <Play size={16} />
+                <Play size={15} />
                 Play All
               </button>
               <button
-                className={`btn ${selectMode ? 'btn-primary' : 'btn-secondary'}`}
+                className={`icon-btn icon-btn-sm ${selectMode ? 'active' : ''}`}
                 onClick={() => {
                   setSelectMode((s) => !s);
                   setSelectedIds(new Set());
                 }}
+                aria-label={selectMode ? 'Done selecting' : 'Select multiple tracks'}
+                title={selectMode ? 'Done' : 'Select tracks'}
               >
-                <CheckSquare size={16} />
-                {selectMode ? 'Done' : 'Select'}
+                <CheckSquare size={18} />
               </button>
             </>
           )}
         </div>
       </div>
 
-      {/* Sub-navigation tabs when in Library overview */}
-      {mode === 'library' && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 18 }}>
+      {/* Single-row scrollable category tabs */}
+      {(mode === 'library' ||
+        mode === 'songs' ||
+        mode === 'albums' ||
+        mode === 'artists' ||
+        mode === 'genres' ||
+        mode === 'favourites' ||
+        mode === 'recent') && (
+        <div className="library-tabs-strip" role="tablist" aria-label="Library sections">
           {(
             [
               ['songs', 'All Songs'],
@@ -260,33 +263,41 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({ mode, onNavigate }) =>
               ['artists', 'Artists'],
               ['genres', 'Genres'],
               ['favourites', 'Favourites'],
-              ['recent', 'Recently Played'],
+              ['recent', 'Recent'],
             ] as Array<[RouteView, string]>
-          ).map(([r, label]) => (
-            <button key={r} className="btn btn-secondary" style={{ minHeight: 34 }} onClick={() => onNavigate(r)}>
-              {label}
-            </button>
-          ))}
+          ).map(([r, label]) => {
+            const isActive = mode === r || (mode === 'library' && r === 'songs');
+            return (
+              <button
+                key={r}
+                role="tab"
+                aria-selected={isActive}
+                className={`library-tab ${isActive ? 'active' : ''}`}
+                onClick={() => onNavigate(r)}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
       )}
 
-      {/* Search, Sort & View Controls */}
+      {/* Compact Search + Sort/View bar */}
       {baseTracks.length > 0 && (
         <div
           style={{
             display: 'flex',
-            flexWrap: 'wrap',
             alignItems: 'center',
-            gap: 10,
-            marginBottom: 18,
+            gap: 8,
+            marginBottom: 14,
           }}
         >
-          <div style={{ position: 'relative', flex: '1 1 220px' }}>
+          <div style={{ position: 'relative', flex: 1, minWidth: 0 }}>
             <Search
-              size={16}
+              size={15}
               style={{
                 position: 'absolute',
-                left: 12,
+                left: 11,
                 top: '50%',
                 transform: 'translateY(-50%)',
                 color: 'var(--text-muted)',
@@ -294,8 +305,8 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({ mode, onNavigate }) =>
             />
             <input
               className="input"
-              style={{ paddingLeft: 36 }}
-              placeholder="Search title, artist, album, or genre..."
+              style={{ paddingLeft: 34, minHeight: 38 }}
+              placeholder="Search..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               aria-label="Search library"
@@ -304,51 +315,38 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({ mode, onNavigate }) =>
 
           {!showGroupedGrid && mode !== 'recent' && mode !== 'most-played' && (
             <>
-              {availableFormats.length > 1 && (
-                <select
-                  className="select"
-                  value={formatFilter}
-                  onChange={(e) => setFormatFilter(e.target.value)}
-                  aria-label="Filter by format"
-                >
-                  <option value="ALL">All Formats</option>
-                  {availableFormats.map((fmt) => (
-                    <option key={fmt} value={fmt}>
-                      {fmt}
-                    </option>
-                  ))}
-                </select>
-              )}
-
               <select
                 className="select"
+                style={{ minHeight: 38, padding: '0 8px', maxWidth: 128 }}
                 value={sortField}
                 onChange={(e) => setSortField(e.target.value as SortField)}
                 aria-label="Sort by"
               >
-                <option value="addedAt">Recently Added</option>
+                <option value="addedAt">Recent</option>
                 <option value="title">Title</option>
                 <option value="artist">Artist</option>
                 <option value="album">Album</option>
                 <option value="duration">Duration</option>
-                <option value="playCount">Play Count</option>
+                <option value="playCount">Plays</option>
                 <option value="rating">Rating</option>
               </select>
 
               <button
-                className="btn btn-secondary"
+                className="icon-btn icon-btn-sm"
                 onClick={() => setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'))}
-                aria-label="Toggle sort direction"
+                aria-label={`Sort direction: ${sortDir}`}
+                title={sortDir === 'asc' ? 'Ascending' : 'Descending'}
               >
-                {sortDir === 'asc' ? 'Asc' : 'Desc'}
+                <ArrowDownUp size={16} />
               </button>
 
               <button
-                className="icon-btn"
+                className="icon-btn icon-btn-sm"
                 onClick={() => setViewMode((v) => (v === 'list' ? 'grid' : 'list'))}
                 aria-label={viewMode === 'list' ? 'Switch to grid view' : 'Switch to list view'}
+                title={viewMode === 'list' ? 'Grid view' : 'List view'}
               >
-                {viewMode === 'list' ? <Grid size={18} /> : <List size={18} />}
+                {viewMode === 'list' ? <Grid size={17} /> : <List size={17} />}
               </button>
             </>
           )}

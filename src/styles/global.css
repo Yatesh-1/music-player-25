@@ -384,6 +384,46 @@ img {
   font-size: var(--text-sm);
 }
 
+/* Horizontal Scrollable Library Tabs */
+.library-tabs-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+
+.library-tabs-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.library-tab {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  min-height: 34px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.library-tab:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.library-tab.active {
+  background-color: var(--accent-subtle);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 /* Range Sliders */
 .range-slider {
   -webkit-appearance: none;
