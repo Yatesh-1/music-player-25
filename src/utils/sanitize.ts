@@ -25,6 +25,12 @@ export function stripExtension(fileName: string): string {
   return idx > 0 ? fileName.slice(0, idx) : fileName;
 }
 
+export function getFileExtension(fileName: string): string {
+  const idx = fileName.lastIndexOf('.');
+  if (idx === -1 || idx === fileName.length - 1) return '';
+  return fileName.slice(idx + 1).toLowerCase();
+}
+
 /**
  * Generates a UUID v4 safely even on non-HTTPS LAN origins (e.g. http://192.168.x.x)
  * where browsers disable crypto.randomUUID().
