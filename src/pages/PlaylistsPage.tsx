@@ -10,7 +10,6 @@ import {
   Play,
   Plus,
   Shuffle,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { ConfirmDialog } from '../components/common/ConfirmDialog';
@@ -220,8 +219,7 @@ export const PlaylistsPage: React.FC<PlaylistsPageProps> = ({
       </form>
 
       {/* Smart Playlists — compact horizontal strip */}
-      <h2 style={{ margin: '0 0 10px', fontSize: 15, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
-        <Sparkles size={16} style={{ color: 'var(--accent)' }} />
+      <h2 style={{ margin: '0 0 10px', fontSize: 15, fontWeight: 700 }}>
         Smart Playlists
       </h2>
       <div className="library-tabs-strip" style={{ marginBottom: 22 }}>

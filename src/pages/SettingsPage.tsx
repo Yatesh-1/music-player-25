@@ -1,5 +1,5 @@
 import React from 'react';
-import { Moon, PlayCircle, Sliders, Sparkles, Sun, Volume2 } from 'lucide-react';
+import { Moon, PlayCircle, Sliders, Sun, Volume2 } from 'lucide-react';
 import { usePlayer } from '../state/PlayerContext';
 import type { AutoplaySource, EqBandMode } from '../types/music';
 
@@ -236,7 +236,6 @@ export const SettingsPage: React.FC = () => {
         {/* Library Experience */}
         <div className="surface-panel" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Sparkles size={18} style={{ color: 'var(--accent)' }} />
             <div>
               <div style={{ fontWeight: 700, fontSize: 15 }}>Local Library Recommendations</div>
               <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>

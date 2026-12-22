@@ -102,9 +102,9 @@ export const TrackRow: React.FC<TrackRowProps> = ({
           </div>
         ) : artUrl ? (
           <img src={artUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-        ) : (
+        ) : !isCurrent ? (
           <Music size={18} />
-        )}
+        ) : null}
 
         {!selectable && isCurrent && (
           <span

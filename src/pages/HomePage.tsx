@@ -9,7 +9,6 @@ import {
   Play,
   Settings,
   Shuffle,
-  Sparkles,
 } from 'lucide-react';
 import { EmptyState } from '../components/common/EmptyState';
 import { TrackRow } from '../components/library/TrackRow';
@@ -343,7 +342,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <section>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
                 <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <Sparkles size={18} style={{ color: 'var(--accent)' }} />
                   Picked From Your Library
                 </h2>
               </div>
