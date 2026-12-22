@@ -238,15 +238,37 @@ img {
   margin-bottom: 14px;
 }
 
+@keyframes ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .hero-headline {
   margin: 0;
   font-family: var(--font-display);
+  font-stretch: condensed;
   font-size: clamp(38px, 6.2vw, 76px);
   line-height: 0.92;
   font-weight: 900;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
   text-transform: uppercase;
   overflow-wrap: break-word;
+  animation: hero-enter 260ms ease-out both;
 }
 
 .hero-pass-card {
@@ -276,16 +298,24 @@ img {
   background-color: var(--accent);
   color: #110706;
   font-family: var(--font-display);
+  font-stretch: condensed;
   font-weight: 900;
   font-size: clamp(13px, 1.4vw, 16px);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
-  padding: 7px 14px;
+  padding: 7px 0;
   transform: rotate(-1.3deg);
   display: flex;
+  width: max-content;
+  animation: ticker-scroll 22s linear infinite;
+}
+
+.nocteva-ticker-track {
+  display: flex;
+  align-items: center;
   gap: 18px;
-  overflow: hidden;
+  padding-right: 18px;
 }
 
 .nocteva-section-head {
@@ -350,6 +380,61 @@ img {
   padding: 3px 7px;
   border-radius: 2px;
   text-transform: uppercase;
+}
+
+.nocteva-num-badge {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-color: var(--accent);
+  color: #110706;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 900;
+  padding: 4px 10px;
+}
+
+.nocteva-3col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.nocteva-featured-band {
+  background-color: var(--accent);
+  color: #110706;
+  border-radius: var(--radius-sm);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.nocteva-giant-wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 16vw, 196px);
+  line-height: 0.85;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  text-transform: uppercase;
+  text-align: center;
+  user-select: none;
+  margin-top: 28px;
+  overflow: hidden;
+}
+
+@container (max-width: 780px) {
+  .nocteva-3col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 500px) {
+  .nocteva-3col {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @container (max-width: 680px) {

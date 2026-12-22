@@ -208,17 +208,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       {/* Angled Marquee Strip */}
       <div className="nocteva-ticker-wrap" aria-hidden="true">
         <div className="nocteva-ticker-band">
-          <span>SONORA AUDIO</span>
-          <span>✦</span>
-          <span>OFFLINE LIBRARY</span>
-          <span>✦</span>
-          <span>FOLDER HIERARCHY</span>
-          <span>✦</span>
-          <span>VIDEO TO AUDIO</span>
-          <span>✦</span>
-          <span>10-BAND STUDIO EQ</span>
-          <span>✦</span>
-          <span>ZERO ADS</span>
+          {[0, 1].map((dup) => (
+            <div key={dup} className="nocteva-ticker-track">
+              <span>SONORA AUDIO</span>
+              <span>✦</span>
+              <span>OFFLINE LIBRARY</span>
+              <span>✦</span>
+              <span>FOLDER HIERARCHY</span>
+              <span>✦</span>
+              <span>VIDEO TO AUDIO</span>
+              <span>✦</span>
+              <span>10-BAND STUDIO EQ</span>
+              <span>✦</span>
+              <span>ZERO ADS</span>
+              <span>✦</span>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -414,6 +419,140 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               })}
             </div>
           </section>
+          {/* Nocteva Numbered 01 / 02 / 03 Modes */}
+          <section>
+            <div className="nocteva-section-head">
+              <div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase' }}>
+                  Three Ways To Listen
+                </div>
+                <h2 className="nocteva-section-title">Three Worlds. One Player.</h2>
+              </div>
+            </div>
+            <div className="nocteva-3col">
+              <button className="nocteva-card" onClick={() => onNavigate('songs')}>
+                <div className="nocteva-card-art" style={{ aspectRatio: '16 / 10' }}>
+                  <Music size={34} style={{ color: '#faf4f0', opacity: 0.8 }} />
+                  <span className="nocteva-num-badge">01</span>
+                </div>
+                <div style={{ padding: 14 }}>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: 19, fontWeight: 900, textTransform: 'uppercase' }}>
+                    All Songs ({tracks.length})
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 4 }}>
+                    Instant search, sorting, favourites, and studio 10-band EQ playback.
+                  </div>
+                </div>
+              </button>
+
+              <button className="nocteva-card" onClick={() => onNavigate('folders')}>
+                <div className="nocteva-card-art" style={{ aspectRatio: '16 / 10' }}>
+                  <FolderOpen size={34} style={{ color: '#faf4f0', opacity: 0.8 }} />
+                  <span className="nocteva-num-badge">02</span>
+                </div>
+                <div style={{ padding: 14 }}>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: 19, fontWeight: 900, textTransform: 'uppercase' }}>
+                    Folder View
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 4 }}>
+                    Preserves your exact directory tree from folders and ZIP archives.
+                  </div>
+                </div>
+              </button>
+
+              <button className="nocteva-card" onClick={() => onNavigate('playlists')}>
+                <div className="nocteva-card-art" style={{ aspectRatio: '16 / 10' }}>
+                  <Heart size={34} style={{ color: '#faf4f0', opacity: 0.8 }} />
+                  <span className="nocteva-num-badge">03</span>
+                </div>
+                <div style={{ padding: 14 }}>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: 19, fontWeight: 900, textTransform: 'uppercase' }}>
+                    Playlists ({playlists.length})
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 4 }}>
+                    Custom playlists, smart collections, and M3U export.
+                  </div>
+                </div>
+              </button>
+            </div>
+          </section>
+
+          {/* Nocteva Highlighted 3-Card Action Band */}
+          <section>
+            <div className="nocteva-section-head">
+              <div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase' }}>
+                  Control Center
+                </div>
+                <h2 className="nocteva-section-title">Your Sound Starts Here.</h2>
+              </div>
+            </div>
+            <div className="nocteva-3col">
+              <div className="surface-panel" style={{ borderRadius: 'var(--radius-sm)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 14 }}>
+                <div>
+                  <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-secondary)' }}>
+                    Offline Vault
+                  </div>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 900, marginTop: 4 }}>
+                    {tracks.length} TRACKS
+                  </div>
+                  <p style={{ fontSize: 12, color: 'var(--text-secondary)', margin: '6px 0 0' }}>
+                    Stored locally in IndexedDB with JSON & full-ZIP backup support.
+                  </p>
+                </div>
+                <button className="btn btn-secondary" style={{ borderRadius: 'var(--radius-sm)', textTransform: 'uppercase', fontSize: 12 }} onClick={() => onNavigate('storage')}>
+                  Storage Manager
+                </button>
+              </div>
+
+              <div className="nocteva-featured-band">
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase' }}>
+                      Unified Import
+                    </span>
+                    <span style={{ backgroundColor: '#faf4f0', color: '#110706', fontSize: 10, fontWeight: 800, padding: '2px 6px', borderRadius: 2 }}>
+                      FAST
+                    </span>
+                  </div>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 900, marginTop: 4 }}>
+                    ADD MUSIC
+                  </div>
+                  <p style={{ fontSize: 12, color: 'rgba(17, 7, 6, 0.84)', margin: '6px 0 0', fontWeight: 500 }}>
+                    Folders, multiple audio files, ZIP archives, and automatic MP4/MOV/WebM video-to-audio.
+                  </p>
+                </div>
+                <button
+                  className="btn"
+                  style={{ backgroundColor: '#faf4f0', color: '#110706', borderRadius: 'var(--radius-sm)', textTransform: 'uppercase', fontSize: 12, fontWeight: 800 }}
+                  onClick={() => onNavigate('import')}
+                >
+                  Import Now
+                </button>
+              </div>
+
+              <div className="surface-panel" style={{ borderRadius: 'var(--radius-sm)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 14 }}>
+                <div>
+                  <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-secondary)' }}>
+                    Cross-Device
+                  </div>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 900, marginTop: 4 }}>
+                    CLOUD SYNC
+                  </div>
+                  <p style={{ fontSize: 12, color: 'var(--text-secondary)', margin: '6px 0 0' }}>
+                    Optional per-user private backup and offline-first sync queue.
+                  </p>
+                </div>
+                <button className="btn btn-secondary" style={{ borderRadius: 'var(--radius-sm)', textTransform: 'uppercase', fontSize: 12 }} onClick={() => onNavigate('cloud-sync')}>
+                  Open Cloud Sync
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <div className="nocteva-giant-wordmark" aria-hidden="true">
+            SONORA
+          </div>
         </div>
       )}
     </div>
