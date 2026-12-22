@@ -219,21 +219,27 @@ export const PlaylistsPage: React.FC<PlaylistsPageProps> = ({
         </button>
       </form>
 
-      {/* Smart Playlists */}
-      <h2 style={{ margin: '0 0 12px', fontSize: 16, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
-        <Sparkles size={17} style={{ color: 'var(--accent)' }} />
+      {/* Smart Playlists — compact horizontal strip */}
+      <h2 style={{ margin: '0 0 10px', fontSize: 15, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
+        <Sparkles size={16} style={{ color: 'var(--accent)' }} />
         Smart Playlists
       </h2>
-      <div className="media-grid" style={{ marginBottom: 28 }}>
+      <div className="library-tabs-strip" style={{ marginBottom: 22 }}>
         {smartPlaylists.map((sp) => (
           <button
             key={sp.id}
             className="surface-panel"
             onClick={() => onSelectPlaylist(sp.id)}
-            style={{ textAlign: 'left', padding: 16 }}
+            style={{
+              flexShrink: 0,
+              textAlign: 'left',
+              padding: '10px 14px',
+              borderRadius: 'var(--radius-md)',
+              minWidth: 148,
+            }}
           >
-            <div style={{ fontWeight: 700, fontSize: 15 }}>{sp.name}</div>
-            <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 4 }}>
+            <div style={{ fontWeight: 600, fontSize: 13 }}>{sp.name}</div>
+            <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 2 }}>
               {sp.tracks.length} {sp.tracks.length === 1 ? 'track' : 'tracks'}
             </div>
           </button>
