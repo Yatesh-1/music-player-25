@@ -155,12 +155,6 @@ export const TrackRow: React.FC<TrackRowProps> = ({
             </span>
           )}
         </div>
-        <div
-          className="truncate"
-          style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 1 }}
-        >
-          {track.artist} — {track.album}
-        </div>
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 4, position: 'relative' }}>
