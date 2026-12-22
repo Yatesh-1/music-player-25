@@ -86,8 +86,6 @@ const AppContent: React.FC = () => {
       case 'songs':
       case 'albums':
       case 'artists':
-      case 'album-artists':
-      case 'genres':
       case 'favourites':
       case 'recent':
       case 'most-played':

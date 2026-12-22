@@ -18,8 +18,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
-  Tag,
-  UserCheck,
 } from 'lucide-react';
 import type { RouteView } from '../../types/music';
 
@@ -48,8 +46,6 @@ export const NAV_GROUPS: Array<{
       { route: 'songs', label: 'All Songs', icon: Music2 },
       { route: 'albums', label: 'Albums', icon: Disc3 },
       { route: 'artists', label: 'Artists', icon: Mic2 },
-      { route: 'album-artists', label: 'Album Artists', icon: UserCheck },
-      { route: 'genres', label: 'Genres', icon: Tag },
       { route: 'folders', label: 'Folder View', icon: FolderTree },
     ],
   },

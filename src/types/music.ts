@@ -4,8 +4,6 @@ export type RouteView =
   | 'songs'
   | 'albums'
   | 'artists'
-  | 'album-artists'
-  | 'genres'
   | 'folders'
   | 'playlists'
   | 'playlist-detail'

@@ -24,8 +24,6 @@ export const MobileNav: React.FC<MobileNavProps> = ({ activeRoute, onNavigate })
         'songs',
         'albums',
         'artists',
-        'album-artists',
-        'genres',
         'favourites',
         'recent',
         'most-played',

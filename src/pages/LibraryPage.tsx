@@ -28,8 +28,6 @@ interface LibraryPageProps {
     | 'songs'
     | 'albums'
     | 'artists'
-    | 'album-artists'
-    | 'genres'
     | 'favourites'
     | 'recent'
     | 'most-played'
@@ -49,7 +47,7 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({ mode, onNavigate }) =>
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
   const [activeGroupFilter, setActiveGroupFilter] = useState<{
-    type: 'album' | 'artist' | 'albumArtist' | 'genre';
+    type: 'album' | 'artist';
     value: string;
   } | null>(null);
 
@@ -130,28 +128,15 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({ mode, onNavigate }) =>
   }, [baseTracks, activeGroupFilter, query, mode, sortField, sortDir]);
 
   const groupedCollections = useMemo(() => {
-    if (
-      mode !== 'albums' &&
-      mode !== 'artists' &&
-      mode !== 'album-artists' &&
-      mode !== 'genres'
-    ) {
+    if (mode !== 'albums' && mode !== 'artists') {
       return [];
     }
-    const field =
-      mode === 'albums'
-        ? 'album'
-        : mode === 'artists'
-          ? 'artist'
-          : mode === 'album-artists'
-            ? 'albumArtist'
-            : 'genre';
+    const field = mode === 'albums' ? 'album' : 'artist';
     const map = new Map<string, { name: string; subtitle: string; tracks: Track[]; artworkId?: string }>();
 
     for (const t of baseTracks) {
       const key =
-        (field === 'albumArtist' ? t.albumArtist || t.artist : t[field]) ||
-        (mode === 'albums' ? 'Unknown Album' : mode === 'genres' ? 'Unknown Genre' : 'Unknown Artist');
+        t[field] || (mode === 'albums' ? 'Unknown Album' : 'Unknown Artist');
       if (query.trim() && !key.toLowerCase().includes(query.trim().toLowerCase())) continue;
       const existing = map.get(key);
       if (existing) {
@@ -184,16 +169,12 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({ mode, onNavigate }) =>
     songs: 'All Songs',
     albums: 'Albums',
     artists: 'Artists',
-    'album-artists': 'Album Artists',
-    genres: 'Genres',
     favourites: 'Favourites',
     recent: 'Recently Played',
     'most-played': 'Most Played',
   };
 
-  const showGroupedGrid =
-    (mode === 'albums' || mode === 'artists' || mode === 'album-artists' || mode === 'genres') &&
-    !activeGroupFilter;
+  const showGroupedGrid = (mode === 'albums' || mode === 'artists') && !activeGroupFilter;
 
   return (
     <div className="page-container">
@@ -252,7 +233,6 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({ mode, onNavigate }) =>
         mode === 'songs' ||
         mode === 'albums' ||
         mode === 'artists' ||
-        mode === 'genres' ||
         mode === 'favourites' ||
         mode === 'recent') && (
         <div className="library-tabs-strip" role="tablist" aria-label="Library sections">
@@ -261,7 +241,6 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({ mode, onNavigate }) =>
               ['songs', 'All Songs'],
               ['albums', 'Albums'],
               ['artists', 'Artists'],
-              ['genres', 'Genres'],
               ['favourites', 'Favourites'],
               ['recent', 'Recent'],
             ] as Array<[RouteView, string]>
@@ -411,14 +390,7 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({ mode, onNavigate }) =>
         <div className="media-grid">
           {groupedCollections.map((group) => {
             const artUrl = getArtworkUrl(group.artworkId);
-            const groupType =
-              mode === 'albums'
-                ? 'album'
-                : mode === 'artists'
-                  ? 'artist'
-                  : mode === 'album-artists'
-                    ? 'albumArtist'
-                    : 'genre';
+            const groupType = mode === 'albums' ? 'album' : 'artist';
             return (
               <button
                 key={group.name}
