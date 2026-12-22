@@ -15,13 +15,29 @@ export const SUPPORTED_AUDIO_FORMATS: AudioFormatInfo[] = [
   { ext: 'aiff', label: 'AIFF', mimeTypes: ['audio/aiff', 'audio/x-aiff'] },
 ];
 
+export const SUPPORTED_VIDEO_FORMATS: AudioFormatInfo[] = [
+  { ext: 'mp4', label: 'MP4', mimeTypes: ['video/mp4', 'audio/mp4'] },
+  { ext: 'm4v', label: 'M4V', mimeTypes: ['video/x-m4v', 'video/mp4', 'audio/mp4'] },
+  { ext: 'mov', label: 'MOV', mimeTypes: ['video/quicktime', 'audio/mp4'] },
+  { ext: 'webm', label: 'WEBM', mimeTypes: ['video/webm', 'audio/webm'] },
+  { ext: 'mkv', label: 'MKV', mimeTypes: ['video/x-matroska', 'audio/webm'] },
+  { ext: 'avi', label: 'AVI', mimeTypes: ['video/x-msvideo'] },
+  { ext: '3gp', label: '3GP', mimeTypes: ['video/3gpp'] },
+  { ext: 'ogv', label: 'OGV', mimeTypes: ['video/ogg', 'audio/ogg'] },
+];
+
 const EXT_TO_FORMAT = new Map<string, AudioFormatInfo>();
 for (const info of SUPPORTED_AUDIO_FORMATS) {
   EXT_TO_FORMAT.set(info.ext, info);
 }
 
+const EXT_TO_VIDEO_FORMAT = new Map<string, AudioFormatInfo>();
+for (const info of SUPPORTED_VIDEO_FORMATS) {
+  EXT_TO_VIDEO_FORMAT.set(info.ext, info);
+}
+
 export const AUDIO_ACCEPT_STRING =
-  'audio/*,.mp3,.wav,.flac,.m4a,.aac,.ogg,.opus,.aiff';
+  'audio/*,video/*,.mp3,.wav,.flac,.m4a,.aac,.ogg,.opus,.aiff,.mp4,.m4v,.mov,.webm,.mkv,.avi,.3gp,.ogv';
 
 export function getFileExtension(fileName: string): string {
   const idx = fileName.lastIndexOf('.');
@@ -40,6 +56,25 @@ export function identifyAudioFormat(fileName: string, fileMime?: string): AudioF
       if (info.mimeTypes.some((m) => m.split(';')[0] === normalized)) {
         return info;
       }
+    }
+  }
+  return null;
+}
+
+export function identifyVideoFormat(fileName: string, fileMime?: string): AudioFormatInfo | null {
+  const ext = getFileExtension(fileName);
+  if (ext && EXT_TO_VIDEO_FORMAT.has(ext)) {
+    return EXT_TO_VIDEO_FORMAT.get(ext)!;
+  }
+  if (fileMime) {
+    const normalized = fileMime.toLowerCase().split(';')[0].trim();
+    if (normalized.startsWith('video/')) {
+      for (const info of SUPPORTED_VIDEO_FORMATS) {
+        if (info.mimeTypes.some((m) => m.split(';')[0] === normalized)) {
+          return info;
+        }
+      }
+      return { ext: ext || 'mp4', label: (ext || 'VIDEO').toUpperCase(), mimeTypes: [normalized] };
     }
   }
   return null;

@@ -241,10 +241,10 @@ export const ImportPage: React.FC<ImportPageProps> = ({ onNavigate }) => {
         onDrop={handleDrop}
       >
         <p style={{ margin: 0, fontWeight: 600, fontSize: 14 }}>
-          Drag and drop audio files or a .zip music archive here
+          Drag and drop audio files, video files, or a .zip archive here
         </p>
         <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--text-secondary)' }}>
-          Or choose one of the three import methods below.
+          Video files (MP4, MOV, WebM, MKV) are automatically converted to audio on import.
         </p>
       </div>
 
@@ -311,7 +311,7 @@ export const ImportPage: React.FC<ImportPageProps> = ({ onNavigate }) => {
               <h2 style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>Select Multiple Songs</h2>
             </div>
             <p style={{ margin: 0, fontSize: 13, color: 'var(--text-secondary)' }}>
-              Pick one or many MP3, FLAC, M4A, AAC, WAV, OGG, OPUS, or AIFF files from your device or Files app.
+              Pick audio or video files (MP3, FLAC, M4A, WAV, MP4, MOV, WebM, MKV). Videos are automatically converted to audio.
             </p>
           </div>
           <button

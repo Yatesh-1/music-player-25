@@ -1,10 +1,15 @@
 import { unzip } from 'fflate';
 import { db } from '../db/database';
 import type { ImportProgress, ImportSourceType, Track } from '../types/music';
-import { checkBrowserPlaybackSupport, identifyAudioFormat } from '../utils/audioFormats';
+import {
+  checkBrowserPlaybackSupport,
+  identifyAudioFormat,
+  identifyVideoFormat,
+} from '../utils/audioFormats';
 import { computeAudioFingerprint, readBlobAsArrayBuffer } from '../utils/fingerprint';
 import { sanitizeFolderPath, sanitizeText } from '../utils/sanitize';
 import { extractAudioMetadata } from './metadataService';
+import { extractAudioFromVideoBlob } from './videoAudioExtractor';
 
 const MAX_ZIP_SIZE_BYTES = 2 * 1024 * 1024 * 1024; // 2 GB safety cap
 const MAX_ZIP_ENTRIES = 5000;
@@ -14,6 +19,7 @@ export interface DiscoveredAudioFile {
   folderPath: string;
   blob: Blob;
   mimeType: string;
+  isVideo?: boolean;
 }
 
 export type ProgressCallback = (progress: ImportProgress) => void;
@@ -66,12 +72,14 @@ export async function importFromDirectoryHandle(
           try {
             const file = await fileHandle.getFile();
             const fmt = identifyAudioFormat(file.name, file.type);
-            if (fmt) {
+            const videoFmt = fmt ? null : identifyVideoFormat(file.name, file.type);
+            if (fmt || videoFmt) {
               discovered.push({
                 fileName: file.name,
                 folderPath: sanitizeFolderPath(currentPath || dirHandle.name),
                 blob: file,
-                mimeType: file.type || fmt.mimeTypes[0],
+                mimeType: file.type || (fmt || videoFmt)!.mimeTypes[0],
+                isVideo: Boolean(videoFmt),
               });
               progress.supportedAudioCount++;
             } else {
@@ -130,7 +138,8 @@ export async function importFromFileList(
 
     const file = fileArray[i];
     const fmt = identifyAudioFormat(file.name, file.type);
-    if (!fmt) {
+    const videoFmt = fmt ? null : identifyVideoFormat(file.name, file.type);
+    if (!fmt && !videoFmt) {
       progress.skippedUnsupportedCount++;
       continue;
     }
@@ -146,7 +155,8 @@ export async function importFromFileList(
       fileName: file.name,
       folderPath,
       blob: file,
-      mimeType: file.type || fmt.mimeTypes[0],
+      mimeType: file.type || (fmt || videoFmt)!.mimeTypes[0],
+      isVideo: Boolean(videoFmt),
     });
     progress.supportedAudioCount++;
   }
@@ -256,20 +266,23 @@ export async function importFromZipFile(
     }
 
     const fmt = identifyAudioFormat(fileName);
-    if (!fmt) {
+    const videoFmt = fmt ? null : identifyVideoFormat(fileName);
+    if (!fmt && !videoFmt) {
       progress.skippedUnsupportedCount++;
       continue;
     }
 
     const folderRaw = lastSlash >= 0 ? cleanPath.slice(0, lastSlash) : 'ZIP Archive';
     const bytes = entries[rawPath];
-    const blob = new Blob([bytes.slice()], { type: fmt.mimeTypes[0] });
+    const activeFmt = (fmt || videoFmt)!;
+    const blob = new Blob([bytes.slice()], { type: activeFmt.mimeTypes[0] });
 
     discovered.push({
       fileName,
       folderPath: sanitizeFolderPath(folderRaw),
       blob,
-      mimeType: fmt.mimeTypes[0],
+      mimeType: activeFmt.mimeTypes[0],
+      isVideo: Boolean(videoFmt),
     });
     progress.supportedAudioCount++;
   }
@@ -308,17 +321,36 @@ async function processDiscoveredFiles(
         continue;
       }
 
-      const fmt = identifyAudioFormat(item.fileName, item.mimeType);
+      const meta = await extractAudioMetadata(item.blob, item.fileName, item.folderPath);
+
+      let finalBlob = item.blob;
+      let finalFileName = item.fileName;
+      let finalMime = item.mimeType;
+      let fmt = identifyAudioFormat(item.fileName, item.mimeType);
+
+      if (item.isVideo) {
+        const extracted = await extractAudioFromVideoBlob(
+          item.blob,
+          item.fileName,
+          item.mimeType
+        );
+        finalBlob = extracted.audioBlob;
+        finalFileName = extracted.audioFileName;
+        finalMime = extracted.mimeType;
+        if (extracted.duration > 0 && meta.duration <= 0) {
+          meta.duration = extracted.duration;
+        }
+        fmt = identifyAudioFormat(finalFileName, finalMime);
+      }
+
       const formatLabel = fmt?.label || 'AUDIO';
       const playCheck = fmt
-        ? checkBrowserPlaybackSupport(fmt, item.mimeType)
-        : { playable: false, reason: 'Unrecognized audio format.' };
+        ? checkBrowserPlaybackSupport(fmt, finalMime)
+        : { playable: true };
 
       if (!playCheck.playable) {
         progress.unplayableCount++;
       }
-
-      const meta = await extractAudioMetadata(item.blob, item.fileName, item.folderPath);
 
       const blobId = crypto.randomUUID();
       const trackId = crypto.randomUUID();
@@ -342,9 +374,9 @@ async function processDiscoveredFiles(
         discNumber: meta.discNumber,
         duration: meta.duration,
         format: formatLabel,
-        mimeType: item.mimeType,
-        fileName: sanitizeText(item.fileName, 'audio'),
-        fileSize: item.blob.size,
+        mimeType: finalMime,
+        fileName: sanitizeText(finalFileName, 'audio'),
+        fileSize: finalBlob.size,
         folderPath: item.folderPath,
         fingerprint,
         playable: playCheck.playable,
@@ -358,7 +390,7 @@ async function processDiscoveredFiles(
         cloudSynced: false,
       };
 
-      const audioBuffer = await readBlobAsArrayBuffer(item.blob);
+      const audioBuffer = await readBlobAsArrayBuffer(finalBlob);
       const artworkBuffer = meta.artworkBlob
         ? await readBlobAsArrayBuffer(meta.artworkBlob)
         : undefined;
@@ -368,8 +400,8 @@ async function processDiscoveredFiles(
           id: blobId,
           fingerprint,
           blob: audioBuffer,
-          size: item.blob.size,
-          mimeType: item.mimeType,
+          size: finalBlob.size,
+          mimeType: finalMime,
         });
         if (artworkId && artworkBuffer && meta.artworkMime) {
           await db.artworks.put({
